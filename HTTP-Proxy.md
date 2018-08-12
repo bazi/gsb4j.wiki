@@ -18,6 +18,19 @@ URLs supplied as **url** parameter **shall be URL-encoded**. This makes sure tha
 
 So a URL like `http://testsafebrowsing.appspot.com/apiv4/ANY_PLATFORM/MALWARE/URL/?param1=value1` shall be supplied as `http%3A%2F%2Ftestsafebrowsing.appspot.com%2Fapiv4%2FANY_PLATFORM%2FMALWARE%2FURL%2F%3Fparam1%3Dvalue1`.
 
+### Responses
+Successful responses have a JSON payload. JSON object has a single property with name `matches`. This is a list of objects representing threats. If this list is empty, then the supplied URL is considered safe.
+```json
+{
+  "matches": [
+    {
+      "threatType": "MALWARE",
+      "platformType": "ALL_PLATFORMS"
+    }
+  ]
+}
+```
+
 ### Examples
 Here are some example requests to HTTP proxy running on local host.
 ```bash
